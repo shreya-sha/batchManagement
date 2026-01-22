@@ -1,0 +1,93 @@
+
+<div class="body">
+<div class="container">
+    <div class="row">
+        <!-- Add Batch Form -->
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h4 class="text-center mb-4"> New Enrollment</h4>
+                <form [formGroup]="enrollmentForm">
+                    <div class="mb-3">
+                        <label for="batch" class="form-label">Select Batch</label>
+                        <select class="form-select" formControlName="batchId" >
+                          
+                            @for(item of batchlist();track $index){
+                              <option [value]="item.batchId">{{item.batchName}}</option>
+                            }
+                        </select>
+                       
+
+                        <div class="text-danger" *ngIf="enrollmentForm.controls['batchId'].invalid && enrollmentForm.controls['batchId'].dirty|| enrollmentForm.controls['batchId'].touched">
+                         <small *ngIf="enrollmentForm.controls['batchId'].errors?.['required']">This is Required</small>
+                        </div>
+                          </div>
+                        <div class="mb-3">
+                        <label for="batch" class="form-label">Select Candidate</label>
+                        <select class="form-select" formControlName="candidateId">
+                            @for(item of candidateList();track $index){
+                              <option [value]="item.candidateId">{{item.fullName}}</option>
+                            }
+                        </select>
+                          </div>
+                    <div class="mb-3">
+                        <label for="Enrolldate" class="form-label">Enroll Date</label>
+                        <input type="datetime-local"  formControlName="enrollmentDate" name="sd" class="form-control" id="startDate" required>
+                    </div>
+                   
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" formControlName="isActive"  name="isactive" class="form-check-input" id="isActive" checked>
+                        <label class="form-check-label" for="isActive">Is Active</label>
+                    </div>
+                    @if(IsEditNew){
+                        <button type="submit" (click)="OnInsert()" class="btn btn-primary w-100">Enroll</button>
+                    }
+                    @else {
+                         <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update</button>
+
+                    }
+                                   </form>
+            </div>
+        </div>
+<div class="col-md-8">
+     <div class="card p-2">
+                <h4 class="text-center mb-4"> Enrollment Management</h4>
+            <!-- Add more batch cards here -->
+<table class="table">
+  <thead>
+     
+    <tr>
+      <th scope="col">Sr</th>
+      <th scope="col">Batch Name</th>
+      <th > Candidate Name</th>
+      <th> Date</th>
+      <th>Status</th>
+      <th> Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+     @for(item of enrollmentList(); track $index){
+    <tr>
+      <th scope="row">{{$index+1}}</th>
+      <td class="rowt">{{item.batchName}}</td>
+      <td class="rowt">{{item.fullName}}</td>
+      <td >{{item.enrollmentDate}}</td>
+      <td>
+        @if(item.isActive){
+            <i class="fa-solid fa-check"></i>
+        }
+        @else{
+
+        }
+        </td> 
+      <td><button class="btn btn-warning m-2"(click)="EditEnrollment(item)">E</button>
+        <button class="btn btn-info"(click)="DeleteEnrollment(item.enrollmentId)">D</button></td>
+    </tr>}
+  </tbody>
+
+</table>
+</div>
+    </div>
+        
+    </div>
+</div>
+</div>

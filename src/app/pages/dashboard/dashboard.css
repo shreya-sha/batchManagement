@@ -1,0 +1,59 @@
+
+    /* body {
+      background: #f5f7fb;
+      font-family: 'Segoe UI', sans-serif;
+    } */
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background: linear-gradient(180deg, #1e1e2f, #27293d);
+      color: #fff;
+    }
+
+    .sidebar a {
+      color: #cfd2ff;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* Cards */
+    .stat-card {
+      border-radius: 16px;
+      color: #fff;
+      animation: fadeUp 0.6s ease-in-out;
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .bg-purple { background: linear-gradient(135deg, #6f42c1, #845ef7); }
+    .bg-blue { background: linear-gradient(135deg, #0d6efd, #4dabf7); }
+    .bg-green { background: linear-gradient(135deg, #198754, #51cf66); }
+    .bg-orange { background: linear-gradient(135deg, #fd7e14, #ffa94d); }
+
+    /* Table animation */
+    .fade-in {
+      animation: fadeUp 0.8s ease-in-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  

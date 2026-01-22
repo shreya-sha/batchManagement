@@ -1,0 +1,11 @@
+a{
+    cursor: pointer;
+}
+.navbar .nav-link.active {
+  color: #ffc107 !important; /* yellow */
+  font-weight: 600;
+}
+.navbar .nav-link.active {
+  color: #0d6efd;
+  font-weight: bold;
+}

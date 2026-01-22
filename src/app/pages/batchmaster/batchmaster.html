@@ -1,0 +1,101 @@
+<div class="body">
+<div class="container">
+    <div class="row">
+        <!-- Add Batch Form -->
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h4 class="text-center mb-4"> New Batch</h4>
+                <form #batchForm="ngForm" (ngSubmit)="Onsave(batchForm)">
+                    <div class="mb-3">
+                        <label for="batchName" class="form-label">Batch Name</label>
+                        <input type="text" [(ngModel)]="batchobj.batchName" #batchName="ngModel" name="batchname"  class="form-control" id="batchName" required minlength="4">
+                     <div class="text-danger" *ngIf="batchName.invalid && batchName.touched" >
+                        <span *ngIf="batchName.errors?.['required']">Batch Name is required</span>
+                           <span *ngIf="batchName.errors?.['minlength']">Min 3 chracters are required</span>
+                    </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <input type="text" #desc="ngModel"[(ngModel)]="batchobj.description" name="desc" class="form-control" id="description" required>
+                    <div class="text-danger" *ngIf="desc.invalid && (desc.touched || desc.dirty)" >
+                        <span *ngIf="desc.errors?.['required']">This is reruired field </span>
+                    </div>
+                    
+                    </div>
+                    <div class="mb-3">
+                        <label for="startDate" class="form-label">Start Date</label>
+                        <input type="datetime-local" #startDate="ngModel" [(ngModel)]="batchobj.startDate" name="sd" class="form-control" id="startDate" required>
+                        <div class="text-danger" *ngIf="startDate.invalid && (startDate.touched || startDate.dirty)">
+                         <span *ngIf="startDate.errors?.['required']">Start date is required</span>
+                        </div>
+                    </div>
+                     <!-- <div class="mb-3">
+                        <label for="startDate" class="form-label">Start Date</label>
+                    <p-datepicker [(ngModel)]="batchobj.startDate" [showIcon]="true"  name="sd"  id="startDate" required />
+                   </div> -->
+                    <div class="mb-3">
+                        <label for="endDate" class="form-label">End Date</label>
+                        <input type="datetime-local" #enDate="ngModel"   [(ngModel)]="batchobj.endDate" name="ed" class="form-control" id="endDate" required>
+                     <div class="text-danger" *ngIf="enDate.invalid && (enDate.touched || enDate.dirty)">
+                         <span *ngIf="enDate.errors?.['required']">End date is required</span>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" [(ngModel)]="batchobj.isActive" name="isactive" class="form-check-input" id="isActive" checked>
+                        <label class="form-check-label" for="isActive">Is Active</label>
+                    </div>
+                    @if(IsEditNew){
+                        <button type="submit" class="btn btn-primary w-100" [disabled]="batchForm.invalid">Add Batch</button>
+                    }
+                    @else {
+                         <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update Batch</button>
+
+                    }
+                    <p-button label="Check" />
+                                   </form>
+            </div>
+        </div>
+<div class="col-md-8">
+     <div class="card p-2">
+                <h4 class="text-center mb-4"> Batch Management</h4>
+            <!-- Add more batch cards here -->
+<table class="table">
+  <thead>
+     
+    <tr>
+      <th scope="col">Sr</th>
+      <th scope="col">Batch Name</th>
+      <th >Description</th>
+      <th> Date</th>
+      <th>Status</th>
+      <th> Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+     @for(item of batchListS(); track $index){
+    <tr>
+      <th scope="row">{{$index+1}}</th>
+      <td class="rowt">{{item.batchName}}</td>
+      <td class="rowt">{{item.description}}</td>
+      <td >{{item.startDate|date:'dd-MMM-yy'}}:{{item.endDate |date:'dd-MMM-yy'}}</td>
+      <td>
+        @if(item.isActive){
+          
+            <i class="fa-solid fa-check"></i>
+        }
+        @else{
+
+        }
+        </td>
+      <td><button class="btn btn-warning m-2"(click)="EditBatch(item)">E</button>
+        <button class="btn btn-info"(click)="DeleteBatch(item.batchId)">D</button></td>
+    </tr>}
+  </tbody>
+
+</table>
+</div>
+    </div>
+        
+    </div>
+</div>
+</div>

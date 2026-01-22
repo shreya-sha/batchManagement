@@ -1,0 +1,117 @@
+<div class="body">
+    <div class="container">
+        <div class="row">
+            <!-- Add  Form -->
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h4 class="text-center mb-4"> New Session</h4>
+                    <form [formGroup]="sessionform">
+                        <div class="mb-3">
+                            <label for="batch" class="form-label">Select Batch</label>
+                            <select class="form-select" formControlName="batchId">
+                                <!-- <option>Select Batch</option> -->
+                                @for(item of batchlist();track $index){
+                                <option [value]="item.batchId">{{item.batchName}}</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sessionName" class="form-label">Topic Name</label>
+                            <input type="text" formControlName="topicName" class="form-control" id="tName" >
+                            <div class="text-danger" *ngIf="sessionform.controls['topicName'].invalid && (sessionform.controls['topicName'].touched || sessionform.controls['topicName'].dirty)">
+                                <span *ngIf="sessionform.controls['topicName'].errors?.['required']">Topic Name is required</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <input type="text" name="desc" formControlName="topicDescription" class="form-control"
+                                id="description" required>
+                                <div class="text-danger" *ngIf="sessionform.controls['topicDescription'].invalid && (sessionform.controls['topicDescription'].dirty || sessionform.controls['topicDescription'].touched)">
+                                 <span *ngIf="sessionform.controls['topicDescription'].invalid">Topic Description is required</span>
+                                </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="videoid" class="form-label">You tube video Id</label>
+                            <input type="text" name="videoid" formControlName="youtubeVideoId" class="form-control"
+                                id="videoid" required>
+                                 <div class="text-danger" *ngIf="sessionform.controls['youtubeVideoId'].invalid && (sessionform.controls['youtubeVideoId'].dirty || sessionform.controls['youtubeVideoId'].touched)">
+                                 <span *ngIf="sessionform.controls['youtubeVideoId'].invalid">Youtube URL is required</span>
+                                </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="duration" class="form-label">Duration In Min.</label>
+                            <input type="number" name="desc" class="form-control" id="duration"
+                                formControlName="durationInMinutes" required>
+                                 <div class="text-danger" *ngIf="sessionform.controls['durationInMinutes'].invalid && (sessionform.controls['durationInMinutes'].dirty || sessionform.controls['durationInMinutes'].touched)">
+                                 <span *ngIf="sessionform.controls['durationInMinutes'].invalid">Duration is required</span>
+                                </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sessDate" class="form-label">Session Date</label>
+                            <input type="datetime-local" class="form-control" formControlName="sessionDate"
+                                id="sessionDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="displayorder" class="form-label">Display Order</label>
+                            <input type="number" name="desc" class="form-control" formControlName="displayOrder"
+                                id="dorder" required>
+                                 <div class="text-danger" *ngIf="sessionform.controls['displayOrder'].invalid && (sessionform.controls['displayOrder'].dirty || sessionform.controls['displayOrder'].touched)">
+                                 <span *ngIf="sessionform.controls['displayOrder'].invalid">Display order is required Field</span>
+                                </div>
+                        </div>
+
+                        @if(IsEditNew){
+                        <button type="submit"[disabled]="sessionform.invalid" (click)="OnInsert()" class="btn btn-primary w-100">Add Batch</button>
+                        }
+                        @else {
+                        <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update Batch</button>
+
+                        }
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-8 mx-auto">
+                <div class="row">
+                    @for(item of sessionList();track $index;){
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <h4 class="text-center m-4"> {{item.topicName}}</h4>
+                            <!-- Add more batch cards here -->
+                            <div class="cardcontainer">
+                                <div class="card" style="width:15rem">
+                                    <div class="card-body">
+                                        <!-- <h5 class="card-title">{{item.topicName}}</h5> -->
+                                        <h6 class="card-subtitle mb-2 text-body-secondary">{{item.sessionDate |
+                                            date:'dd-MM-yyyy'}}</h6>
+                                        <!-- <p class="card-text">{{item.youtubeVideoId}}</p> -->
+                                        
+                                        <a class="card-link" (click)="OnEdit(item)">Edit</a>
+                                        <a  class="card-link" (click)="OnDelete(item.sessionId)">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    }
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        hii
+    </div>
+    <div class="col-md-6">
+        hello
+        <div class="d-flex">
+            <div class="card p-2"> item1 </div>
+            <div class="card p-2"> item 2 </div>
+            <div class="card p-2"> item 3 </div>
+        </div>
+    </div>
+</div>

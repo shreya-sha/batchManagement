@@ -1,0 +1,37 @@
+<div class="body">
+
+  <div class="login-card">
+    <h3 class="text-center mb-4 login-title">Welcome</h3>
+
+    <form #loginform="ngForm">
+      <div class="mb-3">
+        <label class="form-label">Email address</label>
+        <input type="email" [(ngModel)]="loginobj.email" #email="ngModel" name="email" class="form-control" placeholder="email" required email>
+      
+       <div class="text-danger" *ngIf="email.invalid && (email.touched || email.dirty)">
+        <span *ngIf="email.errors?.['required']" >Email is required </span>
+        <span *ngIf="email.errors?.['email']"> Invalid Email</span>
+      </div> 
+</div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password" [(ngModel)]="loginobj.password" #password="ngModel" name="password"class="form-control" required placeholder="****">
+        <div class="text-danger" *ngIf="password.invalid && (password.dirty || password.touched)">
+          <span *ngIf="password.errors?.['required']">Password is required</span>
+        </div>
+      </div>
+
+      <div class="d-grid mb-3">
+        <!-- [disabled]="loginform.invalid" -->
+        <button type="submit" [disabled]="loginform.invalid" (click)="Onlogin()" class="btn btn-login text-white">
+          Login
+        </button>
+      </div>
+
+      <div class="text-center form-text">
+        <a href="#">Forgot password?</a>
+      </div>
+    </form>
+  </div>
+      
+</div>
