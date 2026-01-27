@@ -1,3 +1,8 @@
+<div
+  (copy)="disable($event)"
+  (cut)="disable($event)"
+  (paste)="disable($event)"
+>
 <div class="body">
 <div class="container">
     <div class="row">
@@ -44,14 +49,19 @@
                         <input type="checkbox" [(ngModel)]="batchobj.isActive" name="isactive" class="form-check-input" id="isActive" checked>
                         <label class="form-check-label" for="isActive">Is Active</label>
                     </div>
+                    <div class="d-flex justify-content-center gap-3 w-100">
                     @if(IsEditNew){
-                        <button type="submit" class="btn btn-primary w-100" [disabled]="batchForm.invalid">Add Batch</button>
-                    }
-                    @else {
-                         <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update Batch</button>
+                        <button type="submit" class="btn btn-primary me-2" [disabled]="batchForm.invalid">Add Batch</button>
 
                     }
-                    <p-button label="Check" />
+                    @else {
+                         <button type="submit" (click)="OnUpdate()" class="btn btn-primary ">Update Batch</button>
+
+                    }
+                 <button type="button" class="btn btn-secondary" (click)="Reset(batchForm)">Reset</button>
+     </div>
+
+                    <!-- <p-button label="Check" /> -->
                                    </form>
             </div>
         </div>
@@ -97,5 +107,6 @@
     </div>
         
     </div>
+</div>
 </div>
 </div>

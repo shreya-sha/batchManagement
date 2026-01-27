@@ -59,14 +59,17 @@
                                  <span *ngIf="sessionform.controls['displayOrder'].invalid">Display order is required Field</span>
                                 </div>
                         </div>
-
-                        @if(IsEditNew){
+<div class="d-flex justify-content-center gap-3 w-100">
+   @if(IsEditNew){
                         <button type="submit"[disabled]="sessionform.invalid" (click)="OnInsert()" class="btn btn-primary w-100">Add Batch</button>
                         }
                         @else {
                         <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update Batch</button>
 
                         }
+</div>
+                     
+                         <button type="button" class="btn btn-secondary" (click)="Reset()">Reset</button>
                     </form>
                 </div>
             </div>

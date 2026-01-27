@@ -66,7 +66,7 @@ export class Candidate implements OnDestroy{
         this.OriginalCandidateListS.set(res.data) ; //to keep original data for filtering
       },
       error: (err) => {
-
+ debugger;
       }
     })
     this.subscription$.push(s1);
@@ -150,7 +150,10 @@ export class Candidate implements OnDestroy{
     this.candidateForm.get('role')?.reset();
 
   }
+  Reset(){
+    this.clearFormGroup();
+  }
   ngOnDestroy(): void {
-    this.subscription$.forEach(s=>s.unsubscribe());
+   // this.subscription$.forEach(s=>s.unsubscribe());
   }
 }

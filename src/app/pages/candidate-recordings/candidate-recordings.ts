@@ -1,10 +1,11 @@
-import { Component, ElementRef, OnDestroy, OnInit, signal, Signal, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, OnDestroy, OnInit, signal, Signal, ViewChild } from '@angular/core';
 import { Httpser } from '../../services/httpser';
 import { IBatchResult } from '../../Constamts/IBatchResult';
 import { candidateModel } from '../../Constamts/candidateModel';
 import { Subscription } from 'rxjs';
 import { User } from '../../services/user';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { HttpClient } from '@angular/common/http';
 declare var bootstrap: any;
 @Component({
   selector: 'app-candidate-recordings',
@@ -13,6 +14,21 @@ declare var bootstrap: any;
   styleUrl: './candidate-recordings.css',
 })
 export class CandidateRecordings implements OnInit, OnDestroy{
+ //http=Inject(HttpClient);
+ 
+  
+ upload(event:any){
+  const formdata =new FormData();
+  debugger;
+  formdata.append('file',event.currentTarget.files[0])
+  debugger;
+   this.http.post('https://stroreapi.gerasim.in/api/Customer/Upload',formdata).subscribe({
+  next:(res:any)=>{
+    debugger;
+  }
+})
+//this.formdata.append()
+ }
 
 batchs=signal<any[]>([]);
 topicDetails=signal<any[]>([]);
@@ -26,7 +42,7 @@ subscription$:Subscription[]=[];
 
  //batchlist = signal<batchModel[]>([]);
 
-constructor(private https:Httpser,private userser:User,private sanitizer: DomSanitizer){
+constructor(private http:HttpClient,private https:Httpser,private userser:User,private sanitizer: DomSanitizer){
 
 }
  openVideo(apiUrl: string) {

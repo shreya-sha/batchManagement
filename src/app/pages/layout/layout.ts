@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Httpser } from '../../services/httpser';
 import { AsyncPipe, NgIf } from "@angular/common";
@@ -11,7 +11,10 @@ import { User } from '../../services/user';
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
-export class Layout {
+export class Layout implements OnDestroy{
+  ngOnDestroy(): void {
+   // this.userser.Searchchange$.unsubscribe();
+  }
 logged:any;
 loggedUser:any;
 IsAdmin:boolean=false;;
@@ -23,6 +26,7 @@ userrole:any="";
              // this.http.loggedUserBSub$.subscribe(value=>{
         //this.userrole =value.role;
         debugger;
+        this.userser.getuserLogin();
               }
              // );
 
@@ -42,11 +46,13 @@ onsearch(event:any){
   this.userser.Searchchange$.next(searchtx);
   debugger;
 }
-
     logout(){
     //debugger;
  localStorage.removeItem('logeduser');
  localStorage.removeItem('token');
+ 
+  //this.userser.loggedUserBSub$.complete();
+
  this.router.navigateByUrl('login');
 }
 }

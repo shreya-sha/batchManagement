@@ -84,6 +84,9 @@ export class Batchsession implements OnInit ,OnDestroy{
      })
      this.subscription$.push(s3);
    }
+   Reset(){
+    this.InitializeControls();
+   }
    OnUpdate(){
       this.sessionobj =this.sessionform.value;
      console.log(this.sessionform.value);

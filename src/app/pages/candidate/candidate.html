@@ -50,6 +50,7 @@
                         <input type="checkbox" formControlName="isActive" name="isactive" class="form-check-input" id="isActive" checked>
                         <label class="form-check-label" for="isActive">Is Active</label>
                     </div>
+<div class="d-flex justify-content-center gap-3 w-100">
 
                     @if(IsEditNew){
                         <button type="submit" [disabled]="candidateForm.invalid"  (click)="OnInsert()" class="btn btn-primary w-100">Add Candidate</button>
@@ -58,7 +59,9 @@
                          <button type="submit" (click)="OnUpdate()" class="btn btn-primary w-100">Update Candidate</button>
 
                     }
-                                   </form>
+
+    <button type="button" class="btn btn-secondary" (click)="Reset()">Reset</button>
+                       </div>            </form>
             </div>
         </div>
 <div class="col-md-8">

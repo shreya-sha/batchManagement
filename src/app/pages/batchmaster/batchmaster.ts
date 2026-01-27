@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { batchModel } from '../../Constamts/batchModel';
 import { Httpser } from '../../services/httpser';
 import { IBatchResult } from '../../Constamts/IBatchResult';
@@ -71,8 +71,17 @@ export class Batchmaster implements OnInit ,OnDestroy{
     this.subscription.push(s2);
 
   }
+  disable(event: Event) {
+  event.preventDefault();
+}
+  Reset(form:NgForm){
+    form.resetForm();
+    this.InitializeControls();
+    
+    debugger;
+  }
   OnUpdate() {
-    //debugger;
+    debugger;
   let s3=  this.batchservice.UpdateBatch(this.batchobj.batchId, this.batchobj).subscribe((data) => {
       alert("Updated");
     })
@@ -84,16 +93,22 @@ export class Batchmaster implements OnInit ,OnDestroy{
 
   }
   Onsave(data: any) {
-    console.log(data.value)
+  if(data.valid){
+console.log(data.value)
     //alert(data);
     this.OnInsert();
     this.InitializeControls();
+    data.resetForm();
+  }
+    
   }
   InitializeControls() {
     this.batchobj = new batchModel();
   }
   OnInsert() {
-    debugger;
+    if(this.batchobj.batchName.length>0){
+
+        debugger;
     console.log(this.batchobj);
    let s4= this.batchservice.PostBatch(this.batchobj).subscribe({
       next: (value) => {
@@ -106,12 +121,16 @@ export class Batchmaster implements OnInit ,OnDestroy{
 
       },
       error: (err) => {
-        alert(err.error.message);
+        alert('Insert '+ err.error.message);
         //console.log(err);
       }
     }
+    
     )
+
     this.subscription.push(s4);
+  }
+
   }
 ngOnDestroy(): void {
   this.subscription.forEach(s=>s.unsubscribe());

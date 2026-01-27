@@ -13,6 +13,9 @@ export class User {
   Searchchange$:Subject<string>=new Subject<string>;
   
   constructor(private http:HttpClient){
+    
+  }
+  getuserLogin(){
        const data =localStorage.getItem('logeduser');
     
     if(data!=null){

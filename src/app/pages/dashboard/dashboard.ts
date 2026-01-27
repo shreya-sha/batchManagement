@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { Dashboardser } from '../../services/dashboardser';
 import { User } from '../../services/user';
 import { AsyncPipe, NgIf } from '@angular/common';
+import { delay } from 'rxjs';
 
 
 @Component({
@@ -17,9 +18,7 @@ AdminData = signal<any>({});
 BatchCandidates=signal<any[]>([]);
 CandidateData =signal<any>({});
 
-
   constructor(private dashser:Dashboardser,public userser:User){
-
 }
  GetBatchEnrollmentByCandidate(){
    // debugger;
@@ -59,8 +58,6 @@ ngOnInit(): void {
   })
 //for candidate only 
 this.GetBatchEnrollmentByCandidate();
-
-
 
 }
 }

@@ -30,6 +30,7 @@ export class Login implements OnDestroy {
         console.log("success");
         // debugger;
         this.router.navigateByUrl('dashboard')
+       // this.router.navigate([])
         localStorage.setItem('logeduser', JSON.stringify(res.data))
         localStorage.setItem('token', res.token);
       },
